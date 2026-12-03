@@ -1,12 +1,15 @@
 <section id="inicio" class="hero">
   <div class="hero__bg" aria-hidden="true">
-    <img
-      [src]="heroImg"
-      [attr.srcset]="heroSrcset"
-      sizes="100vw"
-      alt=""
-      fetchpriority="high"
-    />
+    <picture>
+      <source media="(max-width: 700px)" [attr.srcset]="heroMobileSrcset" sizes="100vw" />
+      <img
+        [src]="heroImg"
+        [attr.srcset]="heroSrcset"
+        sizes="100vw"
+        alt=""
+        fetchpriority="high"
+      />
+    </picture>
   </div>
   <div class="hero__veil" aria-hidden="true"></div>
 
@@ -31,7 +34,11 @@
 
       <p class="hero__date hero__sub">{{ wedding.dateLong }}</p>
       <p class="hero__place hero__sub">
-        {{ wedding.time }} · {{ wedding.venue.name }} · {{ wedding.city }}
+        <span class="nowrap">{{ wedding.time }}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="nowrap">{{ wedding.venue.name }}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span class="nowrap">{{ wedding.city }}</span>
       </p>
 
       <div class="hero__actions">

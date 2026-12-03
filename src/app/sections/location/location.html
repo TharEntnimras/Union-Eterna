@@ -44,19 +44,34 @@
           />
           <figcaption>
             <span class="hand">Escanea</span>
-            <span>y llega sin pérdida.</span>
+            <span>para abrir el mapa.</span>
           </figcaption>
         </figure>
       </div>
 
       <div class="location__map" data-reveal>
-        <iframe
-          [src]="mapSrc"
-          title="Mapa del Restaurante Kawsay, Irpavi, La Paz"
-          loading="lazy"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+        @if (mapActive()) {
+          @if (!mapLoaded()) {
+            <div class="location__map-loader" aria-hidden="true">
+              <span class="hand">Kawsay</span>
+              <p>Cargando el mapa…</p>
+            </div>
+          }
+          <iframe
+            [src]="mapSrc"
+            title="Mapa del Restaurante Kawsay, Irpavi, La Paz"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            (load)="mapLoaded.set(true)"
+          ></iframe>
+        } @else {
+          <button class="location__map-cta" type="button" (click)="mapActive.set(true)">
+            <span class="location__pin" aria-hidden="true">◉</span>
+            <span class="hand">Restaurante Kawsay</span>
+            <span class="location__map-cta-text">Ver mapa interactivo</span>
+          </button>
+        }
       </div>
     </div>
   </div>

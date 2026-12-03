@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WEDDING } from '../../core/wedding-data';
 
@@ -16,5 +16,7 @@ export class LocationSection {
   protected readonly mapSrc = this.sanitizer.bypassSecurityTrustResourceUrl(
     WEDDING.venue.mapsEmbed,
   );
-  protected readonly qrImage = 'images/invitacion-2-1000.webp';
+  protected readonly qrImage = 'images/qr-kawsay.png';
+  protected readonly mapActive = signal(false);
+  protected readonly mapLoaded = signal(false);
 }

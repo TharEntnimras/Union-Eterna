@@ -57,6 +57,7 @@
   font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.7rem);
   line-height: 1.5;
   color: var(--ink);
+  text-wrap: pretty;
 }
 .invitation__quote cite {
   font-style: normal;
@@ -64,7 +65,7 @@
   font-weight: 600;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--ink-soft);
 }
 
 .invitation__names {
@@ -76,4 +77,10 @@
 }
 .invitation__names span {
   color: var(--rose-deep);
+}
+
+@media (max-width: 640px) {
+  .invitation__monogram {
+    font-size: 28vw;
+  }
 }

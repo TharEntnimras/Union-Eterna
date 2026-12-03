@@ -34,13 +34,14 @@
         <h3 class="details__block-title">{{ dressCode.title }}</h3>
         <p class="details__block-text">{{ dressCode.text }}</p>
 
-        <div class="details__palette" aria-label="Paleta sugerida">
+        <ul class="details__palette" aria-label="Paleta sugerida">
           @for (swatch of dressCode.palette; track swatch.name) {
-            <span class="details__swatch" [style.background]="swatch.color">
-              <span class="visually-hidden">{{ swatch.name }}</span>
-            </span>
+            <li class="details__color">
+              <span class="details__swatch" [style.background]="swatch.color"></span>
+              <span class="details__color-name">{{ swatch.name }}</span>
+            </li>
           }
-        </div>
+        </ul>
 
         <p class="details__note">{{ dressCode.note }}</p>
       </article>

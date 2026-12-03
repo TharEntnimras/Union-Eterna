@@ -28,6 +28,7 @@
               [attr.srcset]="srcset(item.image)"
               sizes="(max-width: 900px) 78vw, 34vw"
               [alt]="item.caption"
+              [style.object-position]="item.position ?? 'center'"
               loading="lazy"
             />
           </button>

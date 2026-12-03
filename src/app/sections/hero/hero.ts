@@ -16,6 +16,8 @@ export class Hero {
   protected readonly wedding = WEDDING;
   protected readonly heroImg = img('img-20260425-182911', 2000);
   protected readonly heroSrcset = srcset('img-20260425-182911');
+  protected readonly heroMobileImg = img('img-20251226-150621', 1400);
+  protected readonly heroMobileSrcset = srcset('img-20251226-150621');
 
   constructor() {
     afterNextRender(() => {

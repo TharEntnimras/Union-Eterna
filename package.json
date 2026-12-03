@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "optimize": "node scripts/optimize-images.mjs"
+    "optimize": "node scripts/optimize-images.mjs",
+    "qr": "node scripts/generate-qr.mjs"
   },
   "private": true,
   "packageManager": "npm@11.16.0",
@@ -29,6 +30,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
+    "qrcode": "^1.5.4",
     "sharp": "^0.35.6",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"

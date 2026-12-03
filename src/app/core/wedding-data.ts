@@ -14,6 +14,7 @@ export interface GalleryItem {
   image: string;
   caption: string;
   span?: 'wide' | 'tall' | 'normal';
+  position?: string;
 }
 
 export interface ItineraryItem {
@@ -111,7 +112,7 @@ export const WEDDING = {
       year: '2026',
       title: 'Nuestra ciudad',
       text: 'La Paz nos vio crecer, reír y soñar. Bajo su cielo y frente al Illimani, decidimos decirnos «para siempre».',
-      image: 'img-20260425-182911',
+      image: 'img-20260425-183110',
     },
     {
       year: '2026',
@@ -122,15 +123,15 @@ export const WEDDING = {
   ] as StoryChapter[],
 
   gallery: [
-    { image: 'img-20250920-193443', caption: 'Una noche de fiesta', span: 'wide' },
-    { image: 'img-20250927-193615', caption: 'Papel picado y alegría', span: 'normal' },
-    { image: 'img-20251025-134141', caption: 'Tardes de pasta y vino', span: 'normal' },
-    { image: 'img-20251114-115222', caption: 'Escapadas juntos', span: 'tall' },
-    { image: 'img-20251210-204752', caption: 'La ciudad en diciembre', span: 'normal' },
-    { image: 'img-20251226-150621', caption: 'Cañones y aventura', span: 'normal' },
-    { image: 'img-20251227-140223', caption: 'Pequeños en un mundo inmenso', span: 'wide' },
-    { image: 'img-20260207-172450', caption: 'Su sonrisa favorita', span: 'normal' },
-    { image: 'img-20260425-183110', caption: 'Reflejos de nosotros', span: 'normal' },
+    { image: 'img-20250920-193443', caption: 'Una noche de fiesta', span: 'wide', position: 'center 40%' },
+    { image: 'img-20250927-193615', caption: 'Papel picado y alegría', span: 'normal', position: 'center 20%' },
+    { image: 'img-20251025-134141', caption: 'Tardes de pasta y vino', span: 'normal', position: 'center 25%' },
+    { image: 'img-20251114-115222', caption: 'Escapadas juntos', span: 'tall', position: 'center 45%' },
+    { image: 'img-20251210-204752', caption: 'La ciudad en diciembre', span: 'normal', position: 'center 30%' },
+    { image: 'img-20251226-150621', caption: 'Cañones y aventura', span: 'normal', position: 'center 30%' },
+    { image: 'img-20251227-140223', caption: 'Pequeños en un mundo inmenso', span: 'wide', position: 'center 55%' },
+    { image: 'img-20260207-172450', caption: 'Su sonrisa favorita', span: 'normal', position: 'center 30%' },
+    { image: 'img-20260425-183110', caption: 'Reflejos de nosotros', span: 'normal', position: 'center 45%' },
   ] as GalleryItem[],
 
   itinerary: [
@@ -163,7 +164,7 @@ export const WEDDING = {
         'Sí, el restaurante cuenta con espacio para estacionar. Aun así, te recomendamos llegar con tiempo y, si es posible, compartir vehículo.',
     },
     {
-      question: '¿Qué código de vestimenta debe llevar?',
+      question: '¿Cómo debo vestirme para la boda?',
       answer:
         'La celebración es formal. Te sugerimos una paleta cálida y romántica; reserva el blanco para la novia.',
     },
