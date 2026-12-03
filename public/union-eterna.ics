@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Union Eterna//Boda Kevin y Sandra//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:kevin-sandra-20261219@union-eterna
+DTSTAMP:20260101T000000Z
+DTSTART:20261219T150000Z
+DTEND:20261220T000000Z
+SUMMARY:Boda de Kevin & Sandra
+LOCATION:Restaurante Kawsay\, Calle 16-B esq. Av. Obando Candia\, Zona Irpavi\, La Paz\, Bolivia
+DESCRIPTION:Nos place invitarlos a compartir nuestro amor y union matrimonial.
+END:VEVENT
+END:VCALENDAR

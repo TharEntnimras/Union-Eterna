@@ -1,0 +1,124 @@
+<section id="rsvp" class="rsvp section" aria-labelledby="rsvp-title">
+  <div class="container rsvp__grid">
+    <div class="rsvp__aside" data-reveal>
+      <p class="eyebrow eyebrow--start">Confirmación</p>
+      <h2 id="rsvp-title" class="section-title">¿Nos <em>acompañas</em>?</h2>
+      <p class="lead rsvp__lead">
+        Nos encantará saber que estarás con nosotros. Confirma tu asistencia y déjanos
+        un mensaje para los novios.
+      </p>
+
+      <p class="rsvp__deadline">
+        Confirmar antes del
+        <strong>{{ rsvp.deadline }}</strong>
+      </p>
+
+      <p class="rsvp__contact">
+        También puedes escribirnos:
+        @for (phone of rsvp.phones; track phone; let last = $last) {
+          <a [href]="'tel:' + phone">{{ phone }}</a>
+          @if (!last) {
+            <span aria-hidden="true"> · </span>
+          }
+        }
+      </p>
+
+      <div class="rsvp__stamp" aria-hidden="true">
+        <span>K</span><em>&amp;</em><span>S</span>
+      </div>
+    </div>
+
+    <div class="rsvp__card" data-reveal>
+      @if (submitted()) {
+        <div class="rsvp__success">
+          <span class="hand">¡Gracias!</span>
+          <p>
+            Preparamos tu confirmación y abrimos WhatsApp para que la envíes. Si no se
+            abrió, escríbenos directamente al
+            <a [href]="'https://wa.me/' + rsvp.whatsapp" target="_blank" rel="noopener">
+              WhatsApp
+            </a>.
+          </p>
+          <button class="btn btn--ghost" type="button" (click)="reset()">
+            Enviar otra respuesta
+          </button>
+        </div>
+      } @else {
+        <form class="rsvp__form" [formGroup]="form" (ngSubmit)="submit()">
+          <label class="field">
+            <span class="field__label">Nombre y apellido</span>
+            <input
+              class="field__input"
+              type="text"
+              formControlName="name"
+              autocomplete="name"
+              placeholder="Tu nombre"
+            />
+            @if (nameInvalid) {
+              <span class="field__error">Por favor, escribe tu nombre.</span>
+            }
+          </label>
+
+          <fieldset class="field field--choice">
+            <legend class="field__label">¿Podrás asistir?</legend>
+            <div class="choice">
+              <label class="choice__option">
+                <input type="radio" formControlName="attendance" value="si" />
+                <span>Sí, ahí estaré</span>
+              </label>
+              <label class="choice__option">
+                <input type="radio" formControlName="attendance" value="no" />
+                <span>No podré</span>
+              </label>
+            </div>
+          </fieldset>
+
+          @if (form.controls.attendance.value === 'si') {
+            <label class="field">
+              <span class="field__label">Número de asistentes</span>
+              <select class="field__input" formControlName="guests">
+                @for (n of guestsOptions; track n) {
+                  <option [ngValue]="n">{{ n }}</option>
+                }
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Canción que no puede faltar</span>
+              <input
+                class="field__input"
+                type="text"
+                formControlName="song"
+                placeholder="Artista — canción"
+              />
+            </label>
+          }
+
+          <label class="field">
+            <span class="field__label">Mensaje para los novios (opcional)</span>
+            <textarea
+              class="field__input field__input--area"
+              formControlName="message"
+              rows="3"
+              placeholder="Déjanos unas palabras…"
+            ></textarea>
+          </label>
+
+          <button class="btn btn--gold rsvp__submit" type="submit">
+            Confirmar por WhatsApp
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+
+  <div class="gifts" data-reveal>
+    <div class="gifts__inner">
+      <span class="gifts__icon" aria-hidden="true">✉</span>
+      <div>
+        <h3 class="gifts__title">{{ gifts.title }}</h3>
+        <p class="gifts__text">{{ gifts.text }}</p>
+      </div>
+    </div>
+  </div>
+</section>

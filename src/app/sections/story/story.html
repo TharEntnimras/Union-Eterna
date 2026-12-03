@@ -1,0 +1,35 @@
+<section id="historia" class="story section" aria-labelledby="story-title">
+  <div class="container">
+    <header class="story__head" data-reveal>
+      <p class="eyebrow">Nuestra historia</p>
+      <h2 id="story-title" class="section-title">Un camino <em>juntos</em></h2>
+      <p class="story__intro">
+        Cada paso nos trajo hasta aquí. Estos son algunos de los momentos que
+        guardamos con más cariño.
+      </p>
+    </header>
+
+    <div class="story__list">
+      @for (chapter of story; track chapter.title; let i = $index) {
+        <article class="story__item" [class.story__item--rev]="i % 2 === 1">
+          <figure class="story__media photo" data-reveal>
+            <img
+              [src]="img(chapter.image, 1000)"
+              [attr.srcset]="srcset(chapter.image)"
+              sizes="(max-width: 800px) 90vw, 46vw"
+              [alt]="chapter.title"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="story__body" data-reveal>
+            <span class="story__year">{{ chapter.year }}</span>
+            <h3 class="story__title">{{ chapter.title }}</h3>
+            <p class="story__text">{{ chapter.text }}</p>
+            <span class="story__index" aria-hidden="true">0{{ i + 1 }}</span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

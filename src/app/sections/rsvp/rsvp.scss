@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+
+.rsvp {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(217, 142, 142, 0.16), transparent 42%),
+    var(--paper);
+}
+
+.rsvp__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.6rem, 4vw, 3.6rem);
+  align-items: start;
+}
+
+.rsvp__lead {
+  color: var(--ink-soft);
+  max-width: 36ch;
+}
+
+.rsvp__deadline {
+  margin: 1.8rem 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.rsvp__deadline strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--terracotta);
+}
+
+.rsvp__contact {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.rsvp__contact a {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--gold);
+}
+
+.rsvp__stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 1rem 1.8rem;
+  border: 1px solid rgba(34, 49, 58, 0.25);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.rsvp__stamp em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ---- Formulario ---- */
+.rsvp__card {
+  position: relative;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  border: 1px solid rgba(34, 49, 58, 0.22);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+.rsvp__card::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(34, 49, 58, 0.1);
+  border-radius: calc(var(--radius) - 2px);
+  pointer-events: none;
+}
+
+.rsvp__form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.field__label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field__input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid rgba(34, 49, 58, 0.28);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.field__input:focus {
+  outline: none;
+  border-color: var(--mustard-deep);
+  box-shadow: 0 0 0 3px rgba(216, 167, 63, 0.2);
+}
+.field__input--area {
+  resize: vertical;
+  min-height: 84px;
+}
+.field__error {
+  font-size: 0.75rem;
+  color: var(--terracotta);
+}
+
+.choice {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.choice__option {
+  flex: 1 1 45%;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(34, 49, 58, 0.24);
+  border-radius: 4px;
+  background: var(--paper);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.choice__option:has(input:checked) {
+  background: var(--sage-soft);
+  border-color: var(--sage-deep);
+}
+.choice__option input {
+  accent-color: var(--sage-deep);
+}
+
+.rsvp__submit {
+  margin-top: 0.4rem;
+  width: 100%;
+}
+
+.rsvp__success {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+.rsvp__success .hand {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+}
+.rsvp__success p {
+  max-width: 34ch;
+  margin: 0 auto 1.6rem;
+  color: var(--ink-soft);
+}
+.rsvp__success a {
+  font-weight: 600;
+  color: var(--terracotta);
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---- Regalos ---- */
+.gifts {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+.gifts__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+  border: 1px solid rgba(34, 49, 58, 0.22);
+  border-radius: var(--radius);
+  background: var(--rose-soft);
+}
+.gifts__icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgba(34, 49, 58, 0.35);
+  border-radius: 999px;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.gifts__title {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  line-height: 1.1;
+}
+.gifts__text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 820px) {
+  .rsvp__grid {
+    grid-template-columns: 1fr;
+  }
+  .gifts__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}

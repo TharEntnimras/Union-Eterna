@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="footer__inner center">
+    <p class="footer__script hand" data-reveal>Nos vemos el 19</p>
+
+    <p class="footer__names" data-reveal>
+      {{ wedding.couple.first }} <span aria-hidden="true">&amp;</span> {{ wedding.couple.second }}
+    </p>
+
+    <p class="footer__meta" data-reveal>
+      {{ wedding.dateShort }} · {{ wedding.city }}
+    </p>
+
+    <p class="footer__hashtag" data-reveal>{{ wedding.hashtag }}</p>
+
+    <div class="footer__actions" data-reveal>
+      <a class="btn btn--gold" [href]="shareUrl" target="_blank" rel="noopener">
+        Compartir invitación
+      </a>
+      <a class="btn btn--ghost footer__top" href="#inicio" (click)="toTop($event)">
+        Volver arriba ↑
+      </a>
+    </div>
+
+    <p class="footer__credit">
+      Hecho con <span aria-hidden="true">♥</span> para Kevin &amp; Sandra · Unión Eterna
+    </p>
+  </div>
+</footer>

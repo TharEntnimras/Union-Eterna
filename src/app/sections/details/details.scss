@@ -1,0 +1,203 @@
+:host {
+  display: block;
+}
+
+.details {
+  background: var(--cream);
+}
+
+.details__head {
+  text-align: center;
+  margin-bottom: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+/* ---- Tarjeta del evento ---- */
+.details__event {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  max-width: 940px;
+  margin: 0 auto;
+  border: 1px solid rgba(34, 49, 58, 0.22);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.details__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+  text-align: center;
+  background: var(--mustard);
+  color: var(--ink);
+}
+.details__month {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+.details__day {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(5rem, 12vw, 9rem);
+  line-height: 0.85;
+}
+.details__year {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.82;
+}
+
+.details__info {
+  padding: clamp(2rem, 5vw, 3.6rem);
+  background: var(--paper);
+}
+.details__kicker {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+.details__venue {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 3rem);
+  line-height: 1.05;
+}
+.details__time {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.details__address {
+  margin: 0 0 1.8rem;
+  font-style: normal;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+/* ---- Bloques vestimenta + programa ---- */
+.details__split {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+  max-width: 940px;
+  margin: clamp(1.2rem, 3vw, 2.2rem) auto 0;
+}
+
+.details__block {
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border: 1px solid rgba(34, 49, 58, 0.2);
+  border-radius: var(--radius);
+}
+.details__block--dress {
+  background: var(--rose-soft);
+}
+.details__block--itinerary {
+  background: var(--sage-soft);
+}
+
+.details__block-title {
+  margin: 0.2rem 0 0.9rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  line-height: 1.1;
+}
+.details__block-text {
+  margin: 0 0 1.4rem;
+  color: var(--ink-soft);
+}
+
+.details__palette {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+.details__swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 49, 58, 0.18);
+  box-shadow: inset 0 0 0 4px rgba(251, 247, 238, 0.55);
+}
+
+.details__note {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---- Itinerario ---- */
+.itinerary {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.itinerary__item {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(34, 49, 58, 0.16);
+}
+.itinerary__item:first-child {
+  border-top: 0;
+}
+.itinerary__time {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.itinerary__content h4 {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.itinerary__content p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .details__event {
+    grid-template-columns: 1fr;
+  }
+  .details__split {
+    grid-template-columns: 1fr;
+  }
+  .details__date {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.6rem;
+  }
+  .details__day {
+    font-size: 3.6rem;
+    line-height: 1;
+  }
+}

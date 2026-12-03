@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+main {
+  display: block;
+  overflow-x: clip;
+}
+
+.marquee--sage {
+  background: var(--sage);
+}
+
+.marquee--sage .star {
+  color: var(--paper);
+}

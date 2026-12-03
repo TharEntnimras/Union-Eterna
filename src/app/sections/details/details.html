@@ -1,0 +1,66 @@
+<section id="detalles" class="details section" aria-labelledby="details-title">
+  <div class="container">
+    <header class="details__head" data-reveal>
+      <p class="eyebrow">Cuándo &amp; Dónde</p>
+      <h2 id="details-title" class="section-title">El gran <em>día</em></h2>
+    </header>
+
+    <!-- Tarjeta principal del evento -->
+    <article class="details__event" data-reveal>
+      <div class="details__date">
+        <span class="details__month">Diciembre</span>
+        <span class="details__day">19</span>
+        <span class="details__year">Sábado · 2026</span>
+      </div>
+
+      <div class="details__info">
+        <p class="details__kicker">Ceremonia &amp; Celebración</p>
+        <h3 class="details__venue">{{ wedding.venue.name }}</h3>
+        <p class="details__time">{{ wedding.time }}</p>
+        <address class="details__address">
+          {{ wedding.venue.address }}<br />
+          {{ wedding.venue.zone }}
+        </address>
+        <a class="btn btn--ghost" href="#lugar" (click)="go('lugar', $event)">
+          Cómo llegar
+        </a>
+      </div>
+    </article>
+
+    <!-- Vestimenta + Programa -->
+    <div class="details__split">
+      <article class="details__block details__block--dress" data-reveal>
+        <p class="eyebrow eyebrow--start">Código de vestimenta</p>
+        <h3 class="details__block-title">{{ dressCode.title }}</h3>
+        <p class="details__block-text">{{ dressCode.text }}</p>
+
+        <div class="details__palette" aria-label="Paleta sugerida">
+          @for (swatch of dressCode.palette; track swatch.name) {
+            <span class="details__swatch" [style.background]="swatch.color">
+              <span class="visually-hidden">{{ swatch.name }}</span>
+            </span>
+          }
+        </div>
+
+        <p class="details__note">{{ dressCode.note }}</p>
+      </article>
+
+      <article class="details__block details__block--itinerary" data-reveal>
+        <p class="eyebrow eyebrow--start">Programa</p>
+        <h3 class="details__block-title">Así viviremos el día</h3>
+
+        <ol class="itinerary">
+          @for (item of itinerary; track item.title) {
+            <li class="itinerary__item">
+              <span class="itinerary__time">{{ item.time }}</span>
+              <div class="itinerary__content">
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </article>
+    </div>
+  </div>
+</section>

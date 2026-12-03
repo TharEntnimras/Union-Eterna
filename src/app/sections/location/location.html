@@ -1,0 +1,63 @@
+<section id="lugar" class="location section" aria-labelledby="location-title">
+  <div class="container">
+    <header class="location__head" data-reveal>
+      <p class="eyebrow">Cómo llegar</p>
+      <h2 id="location-title" class="section-title">El <em>lugar</em></h2>
+    </header>
+
+    <div class="location__grid">
+      <div class="location__info" data-reveal>
+        <p class="location__kicker">Te esperamos en</p>
+        <h3 class="location__venue">{{ venue.name }}</h3>
+        <address class="location__address">
+          {{ venue.address }}<br />
+          {{ venue.zone }}
+        </address>
+
+        <div class="location__actions">
+          <a
+            class="btn btn--gold"
+            [href]="venue.mapsUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            Abrir en Google Maps
+          </a>
+          <a
+            class="btn btn--ghost"
+            [href]="calendar.google"
+            target="_blank"
+            rel="noopener"
+          >
+            Agregar al calendario
+          </a>
+          <a class="btn btn--ghost" [href]="calendar.ics" download>
+            Descargar .ics
+          </a>
+        </div>
+
+        <figure class="location__qr">
+          <img
+            [src]="qrImage"
+            alt="Código QR con la ubicación del Restaurante Kawsay"
+            loading="lazy"
+          />
+          <figcaption>
+            <span class="hand">Escanea</span>
+            <span>y llega sin pérdida.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="location__map" data-reveal>
+        <iframe
+          [src]="mapSrc"
+          title="Mapa del Restaurante Kawsay, Irpavi, La Paz"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

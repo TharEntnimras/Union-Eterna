@@ -1,0 +1,64 @@
+<section id="galeria" class="gallery" aria-labelledby="gallery-title">
+  <div class="gallery__head container" data-reveal>
+    <p class="eyebrow">Momentos</p>
+    <h2 id="gallery-title" class="section-title">Nuestra <em>galería</em></h2>
+    <p class="gallery__hint">
+      <span class="gallery__hint-desktop">Desliza para recorrer nuestros recuerdos</span>
+      <span class="gallery__hint-mobile">Desliza las fotos</span>
+      <span aria-hidden="true">→</span>
+    </p>
+  </div>
+
+  <div class="gallery__viewport">
+    <div class="gallery__track">
+      @for (item of items; track item.image; let i = $index) {
+        <figure
+          class="gallery__item"
+          [class.gallery__item--wide]="item.span === 'wide'"
+          [class.gallery__item--tall]="item.span === 'tall'"
+        >
+          <button
+            class="gallery__btn photo"
+            type="button"
+            (click)="open(item)"
+            [attr.aria-label]="'Ampliar foto: ' + item.caption"
+          >
+            <img
+              [src]="img(item.image, 1000)"
+              [attr.srcset]="srcset(item.image)"
+              sizes="(max-width: 900px) 78vw, 34vw"
+              [alt]="item.caption"
+              loading="lazy"
+            />
+          </button>
+          <figcaption class="gallery__caption">
+            <span aria-hidden="true">0{{ i + 1 }}</span>
+            {{ item.caption }}
+          </figcaption>
+        </figure>
+      }
+
+      <div class="gallery__end">
+        <p class="hand">Y esto es solo el comienzo…</p>
+      </div>
+    </div>
+  </div>
+
+  @if (selected(); as item) {
+    <div
+      class="lightbox"
+      (click)="close()"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Foto ampliada"
+    >
+      <button class="lightbox__close" type="button" (click)="close()" aria-label="Cerrar">
+        ✕
+      </button>
+      <figure class="lightbox__figure" (click)="$event.stopPropagation()">
+        <img [src]="img(item.image, 2000)" [alt]="item.caption" />
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+    </div>
+  }
+</section>

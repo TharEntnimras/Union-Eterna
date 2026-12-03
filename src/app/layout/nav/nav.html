@@ -1,0 +1,56 @@
+<div class="nav" [class.nav--solid]="scrolled()">
+  <div class="nav__progress" aria-hidden="true">
+    <span [style.transform]="'scaleX(' + progress() + ')'"></span>
+  </div>
+
+  <div class="nav__inner">
+    <a
+      class="nav__brand"
+      href="#inicio"
+      (click)="go('inicio', $event)"
+      aria-label="Kevin y Sandra — inicio"
+    >
+      <span>K</span><em>&amp;</em><span>S</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Secciones">
+      @for (link of links; track link.id) {
+        <a
+          [class.is-active]="active() === link.id"
+          [href]="'#' + link.id"
+          (click)="go(link.id, $event)"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <a class="nav__cta" href="#rsvp" (click)="go('rsvp', $event)">R.S.V.P.</a>
+
+    <button
+      class="nav__burger"
+      type="button"
+      (click)="toggle()"
+      [attr.aria-expanded]="open()"
+      [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</div>
+
+<div class="menu" [class.is-open]="open()" [attr.aria-hidden]="!open()">
+  <nav class="menu__inner" aria-label="Menú">
+    @for (link of links; track link.id; let i = $index) {
+      <a [href]="'#' + link.id" (click)="go(link.id, $event)">
+        <small>0{{ i + 1 }}</small>
+        <span>{{ link.label }}</span>
+      </a>
+    }
+    <a href="#rsvp" (click)="go('rsvp', $event)">
+      <small>0{{ links.length + 1 }}</small>
+      <span>R.S.V.P.</span>
+    </a>
+  </nav>
+</div>

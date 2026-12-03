@@ -1,0 +1,35 @@
+<section class="countdown section" aria-labelledby="countdown-title">
+  <div class="container center">
+    <p class="eyebrow" data-reveal>Cuenta regresiva</p>
+    <h2 id="countdown-title" class="section-title" data-reveal>
+      @if (finished()) {
+        ¡Llegó <em>el gran día</em>!
+      } @else {
+        Faltan <em>{{ days() }}</em> días
+      }
+    </h2>
+
+    <div class="countdown__grid" data-reveal>
+      <div class="countdown__cell countdown__cell--rose">
+        <span class="countdown__num">{{ pad(days()) }}</span>
+        <span class="countdown__label">Días</span>
+      </div>
+      <div class="countdown__cell countdown__cell--sage">
+        <span class="countdown__num">{{ pad(hours()) }}</span>
+        <span class="countdown__label">Horas</span>
+      </div>
+      <div class="countdown__cell countdown__cell--mustard">
+        <span class="countdown__num">{{ pad(minutes()) }}</span>
+        <span class="countdown__label">Minutos</span>
+      </div>
+      <div class="countdown__cell countdown__cell--sky">
+        <span class="countdown__num">{{ pad(seconds()) }}</span>
+        <span class="countdown__label">Segundos</span>
+      </div>
+    </div>
+
+    <p class="countdown__date" data-reveal>
+      {{ wedding.dateLong }} · {{ wedding.time }}
+    </p>
+  </div>
+</section>

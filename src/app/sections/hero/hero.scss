@@ -1,0 +1,214 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1c2a31;
+  isolation: isolate;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: -6% 0 0;
+  z-index: -3;
+  will-change: transform;
+}
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(1.02) contrast(1.02);
+}
+
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 80% at 50% 30%, rgba(20, 30, 36, 0.05) 0%, rgba(20, 30, 36, 0.55) 100%),
+    linear-gradient(
+      180deg,
+      rgba(20, 30, 36, 0.5) 0%,
+      rgba(20, 30, 36, 0.18) 32%,
+      rgba(20, 30, 36, 0.48) 68%,
+      rgba(20, 30, 36, 0.88) 100%
+    );
+}
+
+.hero__frame {
+  position: absolute;
+  inset: clamp(0.9rem, 3vw, 2.2rem);
+  border: 1px solid rgba(246, 239, 226, 0.32);
+  pointer-events: none;
+}
+.hero__frame::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(246, 239, 226, 0.14);
+}
+
+.hero__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--gold);
+}
+.hero__corner--tl {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.hero__corner--tr {
+  top: -1px;
+  right: -1px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.hero__corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-right: 0;
+  border-top: 0;
+}
+.hero__corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: min(1000px, 90vw);
+  text-align: center;
+  color: var(--paper);
+  padding-block: 2rem;
+  will-change: transform, opacity;
+}
+
+.hero__kicker {
+  margin: 0 0 0.9rem;
+  font-size: clamp(0.62rem, 0.55rem + 0.3vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  opacity: 0.92;
+}
+
+.hero__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 2vw, 1.8rem);
+  margin: 0.35rem 0 1.6rem;
+  font-weight: 300;
+  font-size: clamp(3.1rem, 12.5vw, 10rem);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero__line {
+  overflow: hidden;
+  padding-block: 0.04em;
+  display: block;
+}
+.hero__word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero__amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.46em;
+  transform: translateY(-0.06em);
+}
+
+.hero__sub {
+  margin: 0;
+  font-size: clamp(0.72rem, 0.62rem + 0.45vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  opacity: 0.94;
+}
+.hero__date {
+  margin-bottom: 0.55rem;
+  color: var(--paper);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+.hero__ghost {
+  --btn-fg: var(--paper);
+  border-color: rgba(246, 239, 226, 0.6);
+}
+.hero__ghost:hover {
+  --btn-bg: var(--paper);
+  --btn-fg: var(--ink);
+}
+
+.hero__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.2rem, 3vw, 2.2rem);
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--cream-2);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.hero__scroll i {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: hero-scroll 2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes hero-scroll {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero__name {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .hero__amp {
+    font-size: 0.5em;
+    margin-block: -0.12em;
+  }
+}

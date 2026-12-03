@@ -1,0 +1,21 @@
+<section id="faq" class="faq section" aria-labelledby="faq-title">
+  <div class="container--narrow">
+    <header class="faq__head" data-reveal>
+      <p class="eyebrow">Antes de venir</p>
+      <h2 id="faq-title" class="section-title">Preguntas <em>frecuentes</em></h2>
+    </header>
+
+    <div class="faq__list" data-reveal>
+      @for (item of faq; track item.question; let i = $index) {
+        <details class="faq__item">
+          <summary class="faq__summary">
+            <span class="faq__num" aria-hidden="true">0{{ i + 1 }}</span>
+            <span class="faq__q">{{ item.question }}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <p class="faq__a">{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
