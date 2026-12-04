@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { ScrollService } from '../../core/scroll.service';
 import { WEDDING } from '../../core/wedding-data';
+import { Branches } from '../../layout/branches/branches';
 
 @Component({
   selector: 'app-details',
+  imports: [Branches],
   templateUrl: './details.html',
   styleUrl: './details.scss',
 })

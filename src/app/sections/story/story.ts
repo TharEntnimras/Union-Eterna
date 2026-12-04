@@ -2,9 +2,11 @@ import { Component, ElementRef, afterNextRender, inject } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { WEDDING, img, srcset } from '../../core/wedding-data';
+import { Branches } from '../../layout/branches/branches';
 
 @Component({
   selector: 'app-story',
+  imports: [Branches],
   templateUrl: './story.html',
   styleUrl: './story.scss',
 })

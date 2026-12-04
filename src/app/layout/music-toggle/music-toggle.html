@@ -1,0 +1,28 @@
+<button
+  class="music"
+  type="button"
+  [class.is-playing]="music.playing()"
+  (click)="toggle()"
+  [attr.aria-label]="music.playing() ? 'Pausar la música' : 'Reproducir la música'"
+  [attr.aria-pressed]="music.playing()"
+  title="Música de fondo"
+>
+  <span class="music__bars" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+  <span class="music__note" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M9 18V5l11-2v13"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.6" />
+      <circle cx="17" cy="16" r="3" stroke="currentColor" stroke-width="1.6" />
+    </svg>
+  </span>
+</button>

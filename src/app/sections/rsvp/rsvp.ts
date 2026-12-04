@@ -6,10 +6,11 @@ import {
 } from '@angular/forms';
 import { celebrate } from '../../core/confetti';
 import { WEDDING } from '../../core/wedding-data';
+import { Branches } from '../../layout/branches/branches';
 
 @Component({
   selector: 'app-rsvp',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Branches],
   templateUrl: './rsvp.html',
   styleUrl: './rsvp.scss',
 })

@@ -135,11 +135,11 @@ export const WEDDING = {
   ] as GalleryItem[],
 
   itinerary: [
-    { time: '11:00', title: 'El gran sí', text: 'Ceremonia y celebración de nuestra unión.' },
-    { time: '12:30', title: 'Cóctel de bienvenida', text: 'Un brindis para recibir a nuestra gente querida.' },
-    { time: '14:00', title: 'Almuerzo de gala', text: 'Compartimos la mesa y los mejores sabores.' },
-    { time: '16:00', title: 'Brindis y pastel', text: 'El momento dulce de la jornada.' },
-    { time: '17:00', title: '¡A bailar!', text: 'Que la música y la alegría nos acompañen hasta el final.' },
+    { time: '11:00', title: 'Llegada', text: 'Los recibimos en el Restaurante Kawsay para comenzar la celebración.' },
+    { time: '12:30', title: 'Ceremonia civil', text: 'El momento en que unimos nuestras vidas ante ustedes.' },
+    { time: '13:00', title: 'Brindis', text: 'Alzamos las copas para celebrar este nuevo comienzo.' },
+    { time: '13:30', title: 'Almuerzo', text: 'Compartimos la mesa y los mejores sabores.' },
+    { time: '14:30', title: 'A bailar', text: 'Que la música y la alegría nos acompañen hasta el final.' },
   ] as ItineraryItem[],
 
   faq: [

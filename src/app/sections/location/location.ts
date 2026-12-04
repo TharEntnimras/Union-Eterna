@@ -1,9 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { WEDDING } from '../../core/wedding-data';
+import { Branches } from '../../layout/branches/branches';
 
 @Component({
   selector: 'app-location',
+  imports: [Branches],
   templateUrl: './location.html',
   styleUrl: './location.scss',
 })

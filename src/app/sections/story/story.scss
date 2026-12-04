@@ -78,17 +78,6 @@
   color: var(--ink-soft);
 }
 
-.story__index {
-  display: block;
-  margin-top: 1.6rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem);
-  line-height: 1;
-  color: var(--terracotta);
-  opacity: 0.9;
-}
-
 @media (max-width: 820px) {
   .story__item {
     grid-template-columns: 1fr;

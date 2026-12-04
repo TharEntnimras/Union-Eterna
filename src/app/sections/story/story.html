@@ -1,4 +1,6 @@
 <section id="historia" class="story section" aria-labelledby="story-title">
+  <app-branches class="branch-deco branch-deco--tr" data-branch data-branch-speed="-0.09" aria-hidden="true" />
+  <app-branches class="branch-deco branch-deco--bl branch-deco--quiet" data-branch data-branch-speed="-0.06" aria-hidden="true" />
   <div class="container">
     <header class="story__head" data-reveal>
       <p class="eyebrow">Nuestra historia</p>
@@ -26,7 +28,6 @@
             <span class="story__year">{{ chapter.year }}</span>
             <h3 class="story__title">{{ chapter.title }}</h3>
             <p class="story__text">{{ chapter.text }}</p>
-            <span class="story__index" aria-hidden="true">0{{ i + 1 }}</span>
           </div>
         </article>
       }

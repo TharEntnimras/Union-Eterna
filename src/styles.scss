@@ -110,6 +110,7 @@ button {
 /* ---------- Utilidades de layout ---------- */
 .section {
   position: relative;
+  isolation: isolate;
   padding: clamp(4.5rem, 10vw, 9rem) clamp(1.25rem, 5vw, 4rem);
   overflow: hidden;
 }
@@ -126,6 +127,41 @@ button {
 
 .center {
   text-align: center;
+}
+
+/* Ramas decorativas compartidas (salvia + dorado) */
+.branch-deco {
+  position: absolute;
+  z-index: -1;
+  width: clamp(120px, 15vw, 240px);
+  opacity: 0.5;
+  pointer-events: none;
+  will-change: transform;
+}
+.branch-deco--tl {
+  top: -2.5rem;
+  left: -2.5rem;
+  rotate: -28deg;
+}
+.branch-deco--tr {
+  top: -2.5rem;
+  right: -2.5rem;
+  rotate: 28deg;
+  scale: -1 1;
+}
+.branch-deco--bl {
+  bottom: -2.5rem;
+  left: -2.5rem;
+  rotate: 28deg;
+  scale: -1 1;
+}
+.branch-deco--br {
+  bottom: -2.5rem;
+  right: -2.5rem;
+  rotate: -28deg;
+}
+.branch-deco--quiet {
+  opacity: 0.36;
 }
 
 /* Etiqueta tipo "título de capítulo" */

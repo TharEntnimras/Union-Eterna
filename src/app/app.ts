@@ -2,7 +2,9 @@ import { Component, afterNextRender, inject } from '@angular/core';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollService } from './core/scroll.service';
+import { MusicService } from './core/music.service';
 import { Nav } from './layout/nav/nav';
+import { MusicToggle } from './layout/music-toggle/music-toggle';
 import { Hero } from './sections/hero/hero';
 import { Countdown } from './sections/countdown/countdown';
 import { Invitation } from './sections/invitation/invitation';
@@ -18,6 +20,7 @@ import { Footer } from './sections/footer/footer';
   selector: 'app-root',
   imports: [
     Nav,
+    MusicToggle,
     Hero,
     Countdown,
     Invitation,
@@ -34,10 +37,12 @@ import { Footer } from './sections/footer/footer';
 })
 export class App {
   private readonly scroll = inject(ScrollService);
+  private readonly music = inject(MusicService);
 
   constructor() {
     afterNextRender(() => {
       this.scroll.init();
+      this.music.init();
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -54,6 +59,22 @@ export class App {
             trigger: el,
             start: 'top 88%',
             once: true,
+          },
+        });
+      });
+
+      // Ramas verde-dorado que se deslizan de forma orgánica por cada vista.
+      const branches = gsap.utils.toArray<HTMLElement>('[data-branch]');
+      branches.forEach((el) => {
+        const speed = Number.parseFloat(el.dataset['branchSpeed'] ?? '-0.12');
+        gsap.to(el, {
+          yPercent: speed * 100,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: el.closest('section') ?? el,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
           },
         });
       });

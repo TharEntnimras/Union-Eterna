@@ -1,8 +1,10 @@
 import { Component, OnDestroy, afterNextRender, signal } from '@angular/core';
 import { WEDDING } from '../../core/wedding-data';
+import { Branches } from '../../layout/branches/branches';
 
 @Component({
   selector: 'app-countdown',
+  imports: [Branches],
   templateUrl: './countdown.html',
   styleUrl: './countdown.scss',
 })
