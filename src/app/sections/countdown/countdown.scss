@@ -9,6 +9,34 @@
   border-bottom: 1px solid rgba(34, 49, 58, 0.1);
 }
 
+/* Bandas oscuras arriba y abajo para romper el fondo crema */
+.countdown::before,
+.countdown::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(26px, 4.2vw, 50px);
+  z-index: 0;
+  background: linear-gradient(180deg, #2b3a44, #1c2a31);
+  pointer-events: none;
+}
+.countdown::before {
+  top: 0;
+  border-bottom: 1px solid rgba(196, 162, 75, 0.6);
+}
+.countdown::after {
+  bottom: 0;
+  border-top: 1px solid rgba(196, 162, 75, 0.6);
+}
+.countdown .container {
+  position: relative;
+  z-index: 2;
+}
+.countdown .branch-deco {
+  z-index: 1;
+}
+
 .countdown__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

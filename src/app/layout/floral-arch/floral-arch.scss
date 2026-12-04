@@ -1,0 +1,28 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.floral-arch {
+  display: block;
+  width: auto;
+  height: min(98svh, 1100px);
+  aspect-ratio: 1;
+  max-width: 150vw;
+  opacity: 0.95;
+  filter: drop-shadow(0 14px 30px rgba(79, 99, 73, 0.16));
+  will-change: transform, opacity;
+}
+
+@media (max-width: 760px) {
+  .floral-arch {
+    height: min(78svh, 720px);
+    max-width: 150vw;
+    opacity: 0.9;
+  }
+}

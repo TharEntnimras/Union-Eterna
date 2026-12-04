@@ -1,0 +1,135 @@
+<svg
+  class="floral-arch"
+  viewBox="0 0 1000 1000"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  preserveAspectRatio="xMidYMid meet"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id="arch-sage" x1="0" y1="1000" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4f6349" />
+      <stop offset="0.5" stop-color="#8fa783" />
+      <stop offset="1" stop-color="#c3d1b8" />
+    </linearGradient>
+    <linearGradient id="arch-gold" x1="0" y1="1000" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a8812f" />
+      <stop offset="0.55" stop-color="#c4a24b" />
+      <stop offset="1" stop-color="#e9d7a2" />
+    </linearGradient>
+    <linearGradient id="arch-rose" x1="0" y1="1000" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b56a6a" />
+      <stop offset="0.55" stop-color="#d98e8e" />
+      <stop offset="1" stop-color="#f2d3cd" />
+    </linearGradient>
+
+    <!-- Mitad izquierda del arco (se refleja para la derecha) -->
+    <g id="arch-half">
+      <g stroke="url(#arch-sage)" stroke-linecap="round" fill="none">
+        <path d="M120 1000 L120 430 C120 210 300 80 500 80" stroke-width="2.6" />
+        <path d="M172 1000 L172 442 C172 240 328 132 500 132" stroke-width="1.9" opacity="0.85" />
+      </g>
+
+      <!-- follaje -->
+      <g fill="url(#arch-sage)" opacity="0.94">
+        <ellipse cx="92" cy="880" rx="15" ry="5.2" transform="rotate(-18 92 880)" />
+        <ellipse cx="200" cy="800" rx="15" ry="5.2" transform="rotate(18 200 800)" />
+        <ellipse cx="96" cy="700" rx="15" ry="5.2" transform="rotate(-16 96 700)" />
+        <ellipse cx="206" cy="610" rx="15" ry="5.2" transform="rotate(20 206 610)" />
+        <ellipse cx="100" cy="520" rx="14" ry="5" transform="rotate(-14 100 520)" />
+        <ellipse cx="196" cy="470" rx="13" ry="4.8" transform="rotate(22 196 470)" />
+        <ellipse cx="135" cy="360" rx="14" ry="5" transform="rotate(-52 135 360)" />
+        <ellipse cx="185" cy="280" rx="14" ry="5" transform="rotate(-60 185 280)" />
+        <ellipse cx="250" cy="205" rx="14" ry="5" transform="rotate(-58 250 205)" />
+        <ellipse cx="330" cy="150" rx="14" ry="5" transform="rotate(-50 330 150)" />
+        <ellipse cx="420" cy="112" rx="13" ry="4.8" transform="rotate(-42 420 112)" />
+        <ellipse cx="500" cy="92" rx="12" ry="4.6" transform="rotate(-30 500 92)" />
+        <ellipse cx="205" cy="720" rx="11" ry="4" transform="rotate(40 205 720)" />
+        <ellipse cx="150" cy="580" rx="11" ry="4" transform="rotate(-40 150 580)" />
+      </g>
+
+      <!-- acentos dorados -->
+      <g fill="url(#arch-gold)">
+        <ellipse cx="70" cy="820" rx="11" ry="4" transform="rotate(-26 70 820)" />
+        <ellipse cx="215" cy="665" rx="10" ry="4" transform="rotate(28 215 665)" />
+        <ellipse cx="160" cy="320" rx="10" ry="3.8" transform="rotate(-56 160 320)" />
+        <ellipse cx="300" cy="172" rx="10" ry="3.8" transform="rotate(-54 300 172)" />
+        <ellipse cx="460" cy="102" rx="10" ry="3.8" transform="rotate(-36 460 102)" />
+        <circle cx="140" cy="740" r="3" />
+        <circle cx="190" cy="540" r="2.6" />
+        <circle cx="220" cy="240" r="2.8" />
+        <circle cx="360" cy="135" r="2.6" />
+      </g>
+
+      <!-- lazos celtas -->
+      <g stroke="url(#arch-gold)" stroke-width="1.8" fill="none" opacity="0.9">
+        <path d="M200 300 C 168 268 232 232 258 264 C 278 291 226 322 200 300" />
+        <path d="M370 140 C 350 110 404 96 420 126 C 432 150 390 164 370 140" />
+        <path d="M120 640 C 150 626 150 626 172 640" />
+        <path d="M120 470 C 150 456 150 456 172 470" />
+      </g>
+
+      <!-- flores -->
+      <g class="blossom" transform="translate(118 650) rotate(-6) scale(1.45)">
+        <g fill="url(#arch-rose)">
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(72)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(144)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(216)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(288)" />
+        </g>
+        <circle r="2.6" fill="url(#arch-gold)" />
+      </g>
+
+      <g class="blossom" transform="translate(205 250) rotate(14) scale(1.35)">
+        <g fill="url(#arch-rose)">
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(72)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(144)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(216)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(288)" />
+        </g>
+        <circle r="2.6" fill="url(#arch-gold)" />
+      </g>
+
+      <g class="blossom" transform="translate(430 108) rotate(-18) scale(1.3)">
+        <g fill="url(#arch-rose)">
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(72)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(144)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(216)" />
+          <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(288)" />
+        </g>
+        <circle r="2.6" fill="url(#arch-gold)" />
+      </g>
+    </g>
+  </defs>
+
+  <use href="#arch-half" />
+  <use href="#arch-half" transform="translate(1000 0) scale(-1 1)" />
+
+  <!-- Cresta central -->
+  <g class="arch-center">
+    <g stroke="url(#arch-sage)" stroke-width="2" stroke-linecap="round" fill="none">
+      <path d="M500 120 C 486 92 470 74 458 58" />
+      <path d="M500 120 C 514 92 530 74 542 58" />
+    </g>
+    <g fill="url(#arch-sage)">
+      <ellipse cx="452" cy="62" rx="12" ry="4.4" transform="rotate(-40 452 62)" />
+      <ellipse cx="548" cy="62" rx="12" ry="4.4" transform="rotate(40 548 62)" />
+      <ellipse cx="476" cy="80" rx="10" ry="3.8" transform="rotate(-28 476 80)" />
+      <ellipse cx="524" cy="80" rx="10" ry="3.8" transform="rotate(28 524 80)" />
+    </g>
+    <g class="blossom" transform="translate(500 52) scale(1.75)">
+      <g fill="url(#arch-rose)">
+        <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" />
+        <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(72)" />
+        <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(144)" />
+        <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(216)" />
+        <ellipse cx="0" cy="-7" rx="3.6" ry="5.8" transform="rotate(288)" />
+      </g>
+      <circle r="2.8" fill="url(#arch-gold)" />
+    </g>
+  </g>
+</svg>

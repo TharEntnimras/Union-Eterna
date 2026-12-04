@@ -67,16 +67,28 @@ export class App {
       const branches = gsap.utils.toArray<HTMLElement>('[data-branch]');
       branches.forEach((el) => {
         const speed = Number.parseFloat(el.dataset['branchSpeed'] ?? '-0.12');
+        const trigger = el.closest('section') ?? el;
+        const drift = speed * 100 * 0.55;
+        const sway = Math.max(-9, Math.min(9, -speed * 34));
+
+        // La rama completa se desplaza en diagonal con el scroll.
         gsap.to(el, {
           yPercent: speed * 100,
+          xPercent: drift,
           ease: 'none',
-          scrollTrigger: {
-            trigger: el.closest('section') ?? el,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
+          scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true },
         });
+
+        // El follaje balancea de forma independiente para un movimiento vivo.
+        const svg = el.querySelector('svg');
+        if (svg) {
+          gsap.to(svg, {
+            rotation: sway,
+            transformOrigin: '50% 100%',
+            ease: 'none',
+            scrollTrigger: { trigger, start: 'top bottom', end: 'bottom top', scrub: true },
+          });
+        }
       });
     });
   }

@@ -133,35 +133,38 @@ button {
 .branch-deco {
   position: absolute;
   z-index: -1;
-  width: clamp(120px, 15vw, 240px);
-  opacity: 0.5;
+  width: clamp(180px, 22vw, 390px);
+  opacity: 0.56;
   pointer-events: none;
   will-change: transform;
 }
 .branch-deco--tl {
-  top: -2.5rem;
-  left: -2.5rem;
+  top: -3.5rem;
+  left: -3.5rem;
   rotate: -28deg;
 }
 .branch-deco--tr {
-  top: -2.5rem;
-  right: -2.5rem;
+  top: -3.5rem;
+  right: -3.5rem;
   rotate: 28deg;
   scale: -1 1;
 }
 .branch-deco--bl {
-  bottom: -2.5rem;
-  left: -2.5rem;
+  bottom: -3.5rem;
+  left: -3.5rem;
   rotate: 28deg;
   scale: -1 1;
 }
 .branch-deco--br {
-  bottom: -2.5rem;
-  right: -2.5rem;
+  bottom: -3.5rem;
+  right: -3.5rem;
   rotate: -28deg;
 }
 .branch-deco--quiet {
-  opacity: 0.36;
+  opacity: 0.4;
+}
+.branch-deco--big {
+  width: clamp(230px, 28vw, 480px);
 }
 
 /* Etiqueta tipo "título de capítulo" */

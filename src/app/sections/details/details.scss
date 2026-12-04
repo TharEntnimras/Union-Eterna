@@ -107,7 +107,28 @@
   background: var(--rose-soft);
 }
 .details__block--itinerary {
-  background: var(--sage-soft);
+  background: radial-gradient(120% 120% at 50% 18%, #2b3a44, #1c2a31 72%);
+  border-color: rgba(196, 162, 75, 0.45);
+  color: var(--cream-2);
+}
+.details__block--itinerary .eyebrow {
+  color: var(--gold);
+}
+.details__block--itinerary .details__block-title {
+  color: var(--paper);
+}
+.details__block--itinerary .itinerary__item {
+  border-top-color: rgba(246, 239, 226, 0.16);
+}
+.details__block--itinerary .itinerary__time {
+  color: var(--gold);
+}
+.details__block--itinerary .itinerary__content h4 {
+  color: var(--paper);
+}
+.details__block--itinerary .itinerary__content p {
+  color: var(--cream-2);
+  opacity: 0.88;
 }
 .details__block .eyebrow {
   color: var(--ink);

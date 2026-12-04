@@ -4,10 +4,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollService } from '../../core/scroll.service';
 import { WEDDING, img, srcset } from '../../core/wedding-data';
 import { Branches } from '../../layout/branches/branches';
+import { FloralArch } from '../../layout/floral-arch/floral-arch';
 
 @Component({
   selector: 'app-hero',
-  imports: [Branches],
+  imports: [Branches, FloralArch],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -33,6 +34,7 @@ export class Hero {
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from(q('.hero__branch'), { opacity: 0, duration: 1.8, stagger: 0.12 }, 0)
+        .from(q('.floral-arch'), { autoAlpha: 0, duration: 1.6 }, 0)
         .from(q('.hero__kicker'), { y: 22, opacity: 0, duration: 0.9 }, 0.25)
         .from(q('.hero__script'), { y: 18, opacity: 0, duration: 0.8 }, 0.45)
         .from(q('.hero__word'), { yPercent: 118, opacity: 0, duration: 1.1, stagger: 0.16 }, 0.55)
@@ -50,6 +52,12 @@ export class Hero {
         gsap.to(q('.hero__content'), {
           yPercent: -8,
           opacity: 0.12,
+          ease: 'none',
+          scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true },
+        });
+        gsap.to(q('.floral-arch'), {
+          yPercent: 5,
+          rotate: 1.2,
           ease: 'none',
           scrollTrigger: { trigger: intro, start: 'top top', end: 'bottom top', scrub: true },
         });

@@ -8,30 +8,35 @@
   </div>
 
   <div class="hero__intro">
+    <app-floral-arch />
+
     <div class="hero__content">
       <p class="hero__kicker">Nos place invitarlos a compartir</p>
-      <p class="hero__script">nuestra boda</p>
 
-      <h1 class="hero__name">
-        <span class="hero__line">
-          <span class="hero__word">{{ wedding.couple.first }}</span>
-        </span>
-        <span class="hero__amp" aria-hidden="true">&amp;</span>
-        <span class="hero__line">
-          <span class="hero__word">{{ wedding.couple.second }}</span>
-        </span>
-      </h1>
+      <div class="hero__medallion">
+        <p class="hero__script">nuestra boda</p>
 
-      <div class="hero__rule" aria-hidden="true"></div>
+        <h1 class="hero__name">
+          <span class="hero__line">
+            <span class="hero__word">{{ wedding.couple.first }}</span>
+          </span>
+          <span class="hero__amp" aria-hidden="true">&amp;</span>
+          <span class="hero__line">
+            <span class="hero__word">{{ wedding.couple.second }}</span>
+          </span>
+        </h1>
 
-      <p class="hero__date hero__sub">{{ wedding.dateLong }}</p>
-      <p class="hero__place hero__sub">
-        <span class="nowrap">{{ wedding.time }}</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span class="nowrap">{{ wedding.venue.name }}</span>
-        <span class="sep" aria-hidden="true">·</span>
-        <span class="nowrap">{{ wedding.city }}</span>
-      </p>
+        <div class="hero__rule" aria-hidden="true"></div>
+
+        <p class="hero__date hero__sub">{{ wedding.dateLong }}</p>
+        <p class="hero__place hero__sub">
+          <span class="nowrap">{{ wedding.time }}</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="nowrap">{{ wedding.venue.name }}</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="nowrap">{{ wedding.city }}</span>
+        </p>
+      </div>
 
       <div class="hero__actions">
         <a class="btn btn--gold" href="#rsvp" (click)="go('rsvp', $event)">
