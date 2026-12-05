@@ -2,10 +2,11 @@
   class="music"
   type="button"
   data-music-toggle
-  [class.is-playing]="music.playing()"
+  [class.is-playing]="music.audible()"
+  [class.is-hint]="music.enabled() && !music.audible()"
   (click)="toggle()"
-  [attr.aria-label]="music.playing() ? 'Pausar la música' : 'Reproducir la música'"
-  [attr.aria-pressed]="music.playing()"
+  [attr.aria-label]="music.audible() ? 'Silenciar la música' : 'Escuchar la música'"
+  [attr.aria-pressed]="music.audible()"
   title="Música de fondo"
 >
   <span class="music__bars" aria-hidden="true">

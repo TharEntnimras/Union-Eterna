@@ -40,6 +40,27 @@
   animation: music-pulse 2.6s ease-in-out infinite;
 }
 
+/* Invitación a tocar cuando el autoplay está bloqueado */
+.music.is-hint:not(.is-playing)::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 162, 75, 0.72);
+  pointer-events: none;
+  animation: music-hint 2.4s ease-out infinite;
+}
+@keyframes music-hint {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
 .music__bars {
   display: flex;
   align-items: flex-end;
@@ -108,7 +129,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .music.is-playing::before,
-  .music.is-playing .music__bars i {
+  .music.is-playing .music__bars i,
+  .music.is-hint::after {
     animation: none;
   }
 }

@@ -3,27 +3,42 @@ import { Injectable, signal } from '@angular/core';
 /**
  * Música de fondo de la invitación.
  *
- * Estrategia para móviles (donde el autoplay con sonido está bloqueado):
- *  1. Intentamos reproducir con sonido al cargar (funciona en escritorio).
- *  2. Si el navegador lo bloquea, arrancamos la reproducción SILENCIADA
- *     (permitido en la mayoría de móviles) para que el audio quede cargado
- *     y en marcha.
- *  3. En la primera interacción del visitante (toque, tecla o scroll)
- *     quitamos el silencio: el sonido empieza al instante, sin buffering.
+ * Nota sobre navegadores: por política de autoplay, el audio con sonido solo
+ * puede empezar tras un GESTO del usuario (clic, toque o tecla). La rueda del
+ * ratón / scroll no cuenta como gesto, por eso ningún sitio puede arrancar
+ * audio audible solo con hacer scroll en escritorio.
+ *
+ * Estrategia:
+ *  1. Al cargar intentamos reproducir (funciona si el navegador ya lo permite).
+ *  2. Escuchamos el PRIMER gesto en cualquier parte de la página
+ *     (clic, toque, tecla...) y arrancamos al instante, sin buffering.
+ *  3. En móvil, deslizar para hacer scroll dispara el toque (touchstart/touchend),
+ *     así que la música empieza al desplazarse.
  */
 @Injectable({ providedIn: 'root' })
 export class MusicService {
   private static readonly SRC = 'audio/un-pacto-con-dios.mp3';
   private static readonly VOLUME = 0.45;
+  private static readonly GESTURES = [
+    'pointerdown',
+    'pointerup',
+    'mousedown',
+    'touchstart',
+    'touchend',
+    'keydown',
+    'click',
+  ] as const;
 
   /** Intención del visitante: música activada o no. */
   readonly enabled = signal(true);
-  /** Estado real del audio (reproduciendo o no, aunque sea silenciado). */
+  /** Estado real del audio (reproduciendo o no). */
   readonly playing = signal(false);
+  /** El audio se está escuchando con sonido (no bloqueado ni silenciado). */
+  readonly audible = signal(false);
 
   private audio?: HTMLAudioElement;
   private initialized = false;
-  private attempting = false;
+  private lastWeakAttempt = 0;
   private cleanup?: () => void;
 
   init(): void {
@@ -38,127 +53,106 @@ export class MusicService {
     audio.preload = 'auto';
     audio.volume = MusicService.VOLUME;
     audio.setAttribute('playsinline', '');
+    audio.setAttribute('aria-hidden', 'true');
+    // Oculto pero "renderizado" (display:none puede afectar al autoplay).
+    Object.assign(audio.style, {
+      position: 'fixed',
+      left: '-9999px',
+      bottom: '0',
+      width: '1px',
+      height: '1px',
+      opacity: '0',
+      pointerEvents: 'none',
+    });
     audio.addEventListener('playing', () => this.playing.set(true));
     audio.addEventListener('play', () => this.playing.set(true));
     audio.addEventListener('pause', () => this.playing.set(false));
-    // En el DOM (oculto) para máxima compatibilidad en móviles.
-    audio.style.display = 'none';
-    audio.setAttribute('aria-hidden', 'true');
     document.body.appendChild(audio);
     audio.load();
     this.audio = audio;
 
-    // Reintento en cuanto hay datos suficientes (cubre arranques tempranos).
-    audio.addEventListener('loadeddata', () => this.attempt(), { once: true });
+    this.tryPlay(true);
+    audio.addEventListener('loadeddata', () => this.tryPlay(true), { once: true });
 
-    // Desbloqueo en la primera interacción (ignora el botón de música,
-    // que gestiona su propio gesto en toggle()).
-    const unlock = (event: Event): void => {
+    // El botón de música gestiona su propio gesto en toggle().
+    const isMusicButton = (event: Event): boolean => {
       const target = event.target as Element | null;
-      if (target && typeof target.closest === 'function' && target.closest('[data-music-toggle]')) {
-        return;
-      }
-      void this.unlockAudio();
+      return !!target && typeof target.closest === 'function' && !!target.closest('[data-music-toggle]');
     };
 
-    window.addEventListener('touchstart', unlock, { passive: true });
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('scroll', unlock, { passive: true, capture: true });
-    window.addEventListener('keydown', unlock);
+    // Gestos válidos: arrancan al instante.
+    const onGesture = (event: Event): void => {
+      if (isMusicButton(event)) return;
+      this.tryPlay(true);
+    };
+    // Rueda/scroll: intentamos (algunos navegadores lo permiten), con throttle.
+    const onScroll = (event: Event): void => {
+      if (isMusicButton(event)) return;
+      this.tryPlay(false);
+    };
+
+    for (const type of MusicService.GESTURES) {
+      window.addEventListener(type, onGesture, { passive: true });
+    }
+    window.addEventListener('wheel', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true });
 
     this.cleanup = () => {
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('scroll', unlock, true);
-      window.removeEventListener('keydown', unlock);
+      for (const type of MusicService.GESTURES) {
+        window.removeEventListener(type, onGesture);
+      }
+      window.removeEventListener('wheel', onScroll);
+      window.removeEventListener('scroll', onScroll, true);
       this.cleanup = undefined;
     };
-
-    this.attempt();
   }
 
   toggle(): void {
     const audio = this.audio;
     if (!audio) return;
 
-    // Encender o reanudar con sonido.
-    if (!this.enabled() || audio.paused) {
-      this.enabled.set(true);
-      audio.muted = false;
-      audio.volume = MusicService.VOLUME;
-      void audio
-        .play()
-        .then(() => this.cleanup?.())
-        .catch(() => {
-          /* esperamos otra interacción */
-        });
+    if (this.audible() && !audio.paused) {
+      this.enabled.set(false);
+      audio.pause();
+      this.audible.set(false);
       return;
     }
 
-    // Ya suena pero en silencio (autoplay silencioso): damos sonido.
-    if (audio.muted) {
-      audio.muted = false;
-      audio.volume = MusicService.VOLUME;
-      void audio.play().catch(() => {
-        /* nada */
-      });
-      return;
-    }
-
-    // Suena con sonido: pausamos.
-    this.enabled.set(false);
-    audio.pause();
+    this.enabled.set(true);
+    this.tryPlay(true);
   }
 
-  /** Intenta autoplay con sonido y, si se bloquea, silenciado. */
-  private attempt(): void {
+  /**
+   * Intenta reproducir con sonido.
+   * @param strong `true` en gestos reales (sin throttle) / `false` en scroll.
+   */
+  private tryPlay(strong: boolean): void {
     const audio = this.audio;
-    if (!audio || !this.enabled() || this.attempting) return;
-    this.attempting = true;
+    if (!audio || !this.enabled()) return;
+    if (!audio.paused && !audio.muted) {
+      this.onAudible();
+      return;
+    }
+
+    if (!strong) {
+      const now = Date.now();
+      if (now - this.lastWeakAttempt < 400) return;
+      this.lastWeakAttempt = now;
+    }
 
     audio.muted = false;
     audio.volume = MusicService.VOLUME;
     audio
       .play()
-      .then(() => {
-        this.playing.set(true);
-        this.cleanup?.();
-      })
+      .then(() => this.onAudible())
       .catch(() => {
-        // Sonido bloqueado: probamos silenciado (habitual en móviles).
-        audio.muted = true;
-        audio
-          .play()
-          .then(() => this.playing.set(true))
-          .catch(() => {
-            /* esperamos una interacción */
-          })
-          .finally(() => {
-            this.attempting = false;
-          });
+        /* bloqueado: otro gesto lo reintentará */
       });
   }
 
-  private async unlockAudio(): Promise<void> {
-    const audio = this.audio;
-    if (!audio || !this.enabled()) return;
-
-    if (audio.muted) {
-      audio.muted = false;
-      audio.volume = MusicService.VOLUME;
-    }
-
-    if (audio.paused) {
-      try {
-        await audio.play();
-      } catch {
-        return;
-      }
-    }
-
-    if (!audio.paused && !audio.muted) {
-      this.playing.set(true);
-      this.cleanup?.();
-    }
+  private onAudible(): void {
+    this.playing.set(true);
+    this.audible.set(true);
+    this.cleanup?.();
   }
 }
