@@ -1,6 +1,7 @@
 <button
   class="music"
   type="button"
+  data-music-toggle
   [class.is-playing]="music.playing()"
   (click)="toggle()"
   [attr.aria-label]="music.playing() ? 'Pausar la música' : 'Reproducir la música'"
